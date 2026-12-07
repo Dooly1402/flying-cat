@@ -1,0 +1,7 @@
+Flying Cat
+Copyright (c) 2026 Dooly1402. All rights reserved.
+
+This repository contains only the built web files of the game, published so it
+can be played in a browser. The game, its code, characters (후추, 생강, 뚱치) and
+artwork may not be copied, modified, redistributed or reused, in whole or in part,
+without prior written permission from the copyright holder.

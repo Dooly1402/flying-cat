@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Flying Cat</title>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #1a1a2e; overflow: hidden;
+      font-family: system-ui, sans-serif; }
+    #game-root { position: relative; display: flex; align-items: center; justify-content: center; height: 100%; }
+    canvas { display: block; touch-action: none; }
+    .ui-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 16px; background: rgba(22, 24, 44, 0.92); pointer-events: auto; }
+    .screen.transparent { background: transparent; pointer-events: none; }
+    .logo { color: #ffd36f; font-size: 56px; margin: 0; letter-spacing: 2px; }
+    .logo.small { font-size: 36px; }
+    .cat-placeholder { font-size: 64px; }
+    .btn { pointer-events: auto; background: #4a7a5a; color: #fff; border: 0; border-radius: 10px;
+      padding: 14px 44px; font-size: 22px; cursor: pointer; }
+    .btn:hover { background: #5a8a6a; }
+    .btn:disabled { background: #555a66; cursor: default; }
+    .btn.small { padding: 6px 14px; font-size: 14px; }
+    .btn.gear { background: #3a3f55; font-size: 16px; padding: 10px 20px; }
+    .hint { color: #9aa0b0; font-size: 14px; margin: 0; }
+    .warn { color: #e8a46a; font-size: 14px; }
+    .cards { display: flex; gap: 20px; }
+    .card { background: #242848; border-radius: 12px; padding: 18px 30px; text-align: center; min-width: 150px; }
+    .card-label { color: #9aa0b0; font-size: 14px; }
+    .card-value { color: #fff; font-size: 34px; font-weight: 700; margin: 6px 0; }
+    .card-sub { color: #6a7090; font-size: 12px; }
+    .result-body { color: #e8e8f0; font-size: 20px; margin: 0; }
+    .spinner { width: 42px; height: 42px; border: 5px solid #3a3f55; border-top-color: #ffd36f;
+      border-radius: 50%; animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .modal-backdrop { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(0, 0, 0, 0.5); pointer-events: auto; }
+    .countdown { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      pointer-events: none; color: #ffd36f; font-size: 110px; font-weight: 800;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.6); }
+    .chars { display: flex; gap: 10px; }
+    .btn.char { background: #3a3f55; padding: 10px 18px; font-size: 16px; display: flex;
+      flex-direction: column; align-items: center; gap: 2px; }
+    .btn.char span { font-size: 11px; color: #9aa0b0; }
+    .btn.char.selected { background: #4a7a5a; outline: 2px solid #ffd36f; }
+    .cry { width: 140px; height: 140px; object-fit: contain; }
+    .modal { background: #242848; border-radius: 14px; padding: 20px 26px; display: flex; flex-direction: column;
+      gap: 14px; color: #e8e8f0; min-width: 300px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; font-size: 20px; font-weight: 700; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 15px; }
+    .row input[type=range] { flex: 1; }
+  </style>
+  <script type="module" crossorigin src="./assets/index-Bpz28uWn.js"></script>
+</head>
+<body>
+  <div id="game-root"></div>
+</body>
+</html>
