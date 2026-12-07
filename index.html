@@ -193,8 +193,28 @@
     .modal-head { display: flex; justify-content: space-between; align-items: center; font-size: 20px; font-weight: 700; }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 15px; }
     .row input[type=range] { flex: 1; }
+    /* ── 노치·상태표시줄·둥근 모서리 안쪽으로 (viewport-fit=cover라 화면 끝까지 그려짐 — 2026-12-08 사용자: 세로에서 이름·설정이 잘림) ── */
+    .topbar { top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); }
+    .lobby-logo { top: calc(22px + env(safe-area-inset-top)); left: calc(30px + env(safe-area-inset-left)); }
+    .btn.fs { top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); }
+    .version { bottom: calc(10px + env(safe-area-inset-bottom)); right: calc(14px + env(safe-area-inset-right)); }
+    .toast { bottom: calc(24px + env(safe-area-inset-bottom)); }
+    /* ── 세로 화면: 로고는 가운데 위로(이름 칸과 안 겹치게), 고양이 카드는 세로로 쌓기 ── */
+    @media (orientation: portrait) {
+      .lobby-logo { position: static; margin: 0 0 14px; }
+      .lobby-logo .logo-img { width: min(260px, 66vw); }
+      .logo-img.big { width: 82vw; }
+      .pick-row { flex-direction: column; gap: 10px; }
+      .pick-card { flex-direction: row; width: min(320px, 82vw); padding: 10px 14px; gap: 14px; }
+      .pick-face { width: 84px; height: 84px; flex: none; }
+      .modal { max-width: 92vw; box-sizing: border-box; }
+      .modal.picker { max-height: 88vh; overflow-y: auto; }
+      .trophy-modal { min-width: 0; width: 92vw; }
+      .tut-box.side { width: 86%; transform: translate(-50%, -50%); left: 50% !important; }
+      .user-chip, .topbar-row .user-chip { width: 150px; }
+    }
   </style>
-  <script type="module" crossorigin src="./assets/index-D6sCou5G.js"></script>
+  <script type="module" crossorigin src="./assets/index-aKXvhHW3.js"></script>
 </head>
 <body>
   <div id="game-root"></div>
