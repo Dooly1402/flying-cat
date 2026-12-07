@@ -291,8 +291,128 @@
       .tut-box.side { width: 86%; transform: translate(-50%, -50%); left: 50% !important; }
       .user-chip, .topbar-row .user-chip { width: 150px; }
     }
+    /* ══ 화면 디자인 통일 (2026-12-08 사용자: ChatGPT 시안 5장 적용 — 순위 창 시안 B "밤하늘 유리 + 금색"과 한 벌) ══ */
+    /* 알약 버튼: 금(주요)·남색(보조)·초록(재시작)·흰색(로비로)·빨강(뒤로). 양옆 ✦ 반짝임 */
+    .btn.pill { display: inline-flex; align-items: center; justify-content: center; gap: 16px; border-radius: 999px;
+      font-weight: 900; letter-spacing: 1px; border: 2px solid #f2d27a;
+      box-shadow: 0 0 14px rgba(255, 205, 100, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.1s ease, filter 0.1s ease; }
+    .btn.pill:hover { filter: brightness(1.08); }
+    .btn.pill:active { transform: scale(0.97); }
+    .btn.pill .spk { font-size: 0.7em; color: #fffbe6; text-shadow: 0 0 6px #ffffff; font-weight: 400; }
+    .btn.pill.gold { background: linear-gradient(180deg, #ffe98f 0%, #ffcb3d 55%, #f0a51c 100%); color: #3a2408; border-color: #fff1b8; }
+    .btn.pill.gold:disabled { filter: grayscale(0.7) brightness(0.9); }
+    .btn.pill.navy { background: linear-gradient(180deg, #3b3e8c 0%, #23245c 100%); color: #fff7e0; border-color: #e9c46a; }
+    .btn.pill.navy .spk { color: #ffe08a; text-shadow: 0 0 6px #ffd36f; }
+    .btn.pill.green { background: linear-gradient(180deg, #6ccb73 0%, #2f8a3e 100%); color: #fff; }
+    .btn.pill.white { background: linear-gradient(180deg, #ffffff 0%, #eee7d8 100%); color: #2a2238; }
+    .btn.pill.white .spk { color: #e8b64a; text-shadow: 0 0 5px rgba(255, 200, 80, 0.8); }
+    .btn.pill.red { background: linear-gradient(180deg, #ff7272 0%, #d22d3c 100%); color: #fff; gap: 4px; }
+    .btn.pill.big { padding: 14px 54px; font-size: 26px; }
+    .btn.wide.pill { width: 300px; padding: 11px 0; font-size: 22px; }
+    /* 유리 카드(모든 팝업 공통): 남색 반투명 + 금색 테두리·빛 */
+    .modal { background: linear-gradient(180deg, rgba(40, 42, 96, 0.95), rgba(26, 27, 66, 0.97)); border: 2px solid #e9c46a;
+      border-radius: 24px; box-shadow: 0 0 0 1px rgba(255, 230, 160, 0.25) inset, 0 0 22px rgba(255, 205, 100, 0.45), 0 10px 30px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .modal-head .btn.small { border-radius: 999px; background: linear-gradient(180deg, #3b3e8c, #23245c); border: 2px solid #e9c46a; color: #fff; }
+    /* 타이틀: 전체화면·버전도 남색 알약 + 금테 */
+    .btn.fs { border-radius: 999px; background: linear-gradient(180deg, #34366e, #22234e); border: 2px solid #e9c46a; color: #fff7e0;
+      box-shadow: 0 0 10px rgba(255, 205, 100, 0.35); }
+    .version { padding: 2px 12px; border-radius: 999px; background: linear-gradient(180deg, #34366e, #22234e); border: 2px solid #e9c46a;
+      color: #fff7e0; text-shadow: none; }
+    .screen.title .hint { font-size: 17px; font-weight: 700; color: #fffaf0; }
+    /* 로비 우상단: 칩·아이콘 버튼도 같은 유리 + 금테 */
+    .user-chip { background: linear-gradient(180deg, rgba(52, 54, 112, 0.95), rgba(32, 33, 80, 0.95)); border: 2px solid #e9c46a;
+      box-shadow: 0 0 10px rgba(255, 205, 100, 0.35); color: #fff7e0; font-weight: 700; }
+    .best-chip:hover { border-color: #e9c46a; }
+    .btn.icon-btn { border-radius: 14px; background: linear-gradient(180deg, #3b3e8c, #23245c); border: 2px solid #e9c46a;
+      box-shadow: 0 0 10px rgba(255, 205, 100, 0.4); color: #fff7e0; }
+    .btn.icon-btn:hover { background: linear-gradient(180deg, #4a4da0, #2c2e70); }
+    /* 고양이 선택: 귀 달린 제목 배지(위 테두리에 걸침), 왼쪽 위 빨간 "뒤로", 좁힌 유리 카드 + 양옆 화살표 자리(추후 캐릭터 추가) */
+    .modal.picker { position: relative; margin-top: 28px; padding: 58px 64px 16px; gap: 12px; }
+    .tm-title.no-cat { transform: translate(-50%, -50%); }
+    .tm-title.no-cat .tm-badge { font-size: 22px; padding: 6px 28px; }
+    .btn.back { position: absolute; top: 12px; left: 16px; padding: 4px 16px; font-size: 15px; letter-spacing: 0; }
+    .pick-row { gap: 16px; }
+    .pick-card { width: 150px; border: 1.5px solid rgba(160, 165, 240, 0.45); border-radius: 18px;
+      background: linear-gradient(180deg, rgba(70, 74, 150, 0.45), rgba(40, 42, 100, 0.45));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+    .pick-card:hover { border-color: #f2d27a; }
+    .pick-card.selected { border: 2.5px solid #f6d27a; box-shadow: 0 0 18px rgba(255, 205, 100, 0.65), inset 0 0 12px rgba(255, 205, 100, 0.25); }
+    .pick-face { width: 104px; height: 104px; }
+    .pick-info .k { color: #b4b8e6; }
+    .modal.picker .hint { color: #c8ccf0; }
+    /* 게임 결과: 로고, 귀 배지 제목, 금테 점수 상자, 알약 버튼 */
+    .screen.result { background: rgba(16, 18, 50, 0.82); gap: 12px; overflow: hidden; }
+    .result-logo { position: absolute; top: calc(22px + env(safe-area-inset-top)); left: calc(30px + env(safe-area-inset-left)); }
+    .result-logo .logo-img { width: 170px; filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4)); }
+    .tm-badge.result-badge { font-size: 28px; padding: 6px 40px; color: #ffe08a; margin-top: 14px; }
+    .result-score { position: relative; min-width: 220px; padding: 6px 40px; border: 2px solid #e9c46a; border-radius: 20px;
+      background: linear-gradient(180deg, rgba(52, 54, 112, 0.92), rgba(30, 31, 76, 0.92));
+      box-shadow: 0 0 16px rgba(255, 205, 100, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+    .result-score b { font-size: 44px; }
+    .result-cat { position: relative; display: flex; align-items: center; justify-content: center; }
+    .result-cat .cry { position: relative; z-index: 1; }
+    .result-btns { gap: 22px; }
+    .result-btns .btn.pill { min-width: 170px; padding: 11px 26px; font-size: 22px; }
+    /* 신기록: 리본 "NEW 신기록!", 금빛 점수, 상자 후광, 고양이 뒤 햇살(천천히 회전), 떨어지는 색종이 */
+    .rec-ribbon { display: none; position: absolute; top: -14px; right: -58px; z-index: 2; padding: 4px 16px; white-space: nowrap;
+      font-size: 15px; font-weight: 900; color: #ffe9a0; background: linear-gradient(180deg, #ef3a48, #b51b29);
+      border: 2px solid #f6d27a; border-radius: 6px; transform: rotate(14deg); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4); }
+    .screen.result.record .rec-ribbon { display: block; animation: ribbonpop 0.5s cubic-bezier(.2, 1.6, .4, 1) both 0.15s; }
+    @keyframes ribbonpop { 0% { transform: rotate(14deg) scale(0); } 100% { transform: rotate(14deg) scale(1); } }
+    .screen.result.record .result-score { border-color: #fff0b0;
+      box-shadow: 0 0 30px rgba(255, 210, 100, 0.85), inset 0 0 14px rgba(255, 210, 100, 0.3); }
+    .screen.result.record .result-score b { background: linear-gradient(180deg, #fff6c0 0%, #ffd34a 50%, #e8960f 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 54px;
+      filter: drop-shadow(0 0 8px rgba(255, 200, 80, 0.85)); animation: scorepulse 1.4s ease-in-out infinite; }
+    @keyframes scorepulse { 50% { transform: scale(1.08); } }
+    .rays { display: none; position: absolute; left: 50%; top: 50%; width: 360px; height: 360px; z-index: 0; pointer-events: none;
+      background: repeating-conic-gradient(rgba(255, 220, 120, 0.4) 0deg 7deg, rgba(255, 220, 120, 0) 7deg 20deg);
+      -webkit-mask: radial-gradient(circle, #000 18%, transparent 66%); mask: radial-gradient(circle, #000 18%, transparent 66%);
+      animation: rayspin 20s linear infinite; }
+    @keyframes rayspin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+    .screen.result.record .rays { display: block; }
+    .confetti { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    /* 색종이는 글자·버튼 뒤로 */
+    .screen.result > .tm-badge, .screen.result > .result-score, .screen.result > .result-cat, .screen.result > .result-btns { z-index: 1; }
+    .screen.result > .result-btns { position: relative; }
+    .screen.result.record .confetti { display: block; }
+    .confetti i { position: absolute; top: -24px; width: 8px; height: 14px; border-radius: 2px; opacity: 0.95;
+      animation: confall linear infinite; }
+    .confetti i.sp { width: auto; height: auto; background: none !important; color: #fff3b0; font-style: normal; font-size: 16px;
+      text-shadow: 0 0 6px #ffd36f; }
+    @keyframes confall { 0% { transform: translateY(0) rotate(var(--r)); } 100% { transform: translateY(115vh) rotate(calc(var(--r) + 720deg)); } }
+    @media (max-height: 520px) {
+      .btn.pill.big { padding: 10px 44px; font-size: 22px; }
+      .btn.wide.pill { width: 260px; padding: 7px 0; font-size: 19px; }
+      .modal.picker { margin-top: 22px; padding: 50px 60px 12px; gap: 8px; }
+      .btn.back { top: 10px; padding: 3px 14px; font-size: 14px; }
+      .pick-face { width: 80px; height: 80px; }
+      .screen.result { gap: 6px; }
+      .tm-badge.result-badge { font-size: 22px; padding: 4px 30px; margin-top: 10px; }
+      .result-score { padding: 2px 32px; }
+      .result-score b { font-size: 32px; }
+      .screen.result.record .result-score b { font-size: 38px; }
+      .result-cat .cry { height: 120px; }
+      .rays { width: 260px; height: 260px; }
+      .result-btns .btn.pill { min-width: 150px; padding: 7px 22px; font-size: 19px; }
+      .result-logo { top: calc(14px + env(safe-area-inset-top)); left: calc(22px + env(safe-area-inset-left)); }
+      .result-logo .logo-img { width: 140px; }
+    }
+    @media (orientation: portrait) {
+      .modal.picker { padding: 60px 14px 14px; overflow: visible; max-height: none; } /* 제목 배지가 위로 걸쳐 있어 잘리지 않게 */
+      .pick-face { width: 76px; height: 76px; }
+      .pick-card { padding: 8px 14px; }
+      .btn.back { top: 26px; }
+      .tm-title.no-cat .tm-badge { font-size: 19px; padding: 5px 20px; }
+      .pick-card { width: min(300px, 78vw); }
+      .result-logo { position: static; margin-bottom: 4px; }
+      .btn.pill.big { padding: 11px 40px; font-size: 22px; }
+      .rec-ribbon { right: -30px; }
+    }
   </style>
-  <script type="module" crossorigin src="./assets/index-oqf-tK-l.js"></script>
+  <script type="module" crossorigin src="./assets/index-SoKEyyhd.js"></script>
 </head>
 <body>
   <div id="game-root"></div>
