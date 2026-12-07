@@ -58,8 +58,12 @@
     .cry { width: 220px; height: 170px; object-fit: contain; }
     /* 로비 (2026-12-07 사용자): 캐릭터 버튼 셋 같은 너비, 시작·튜토리얼 같은 너비, 설정은 우상단 톱니 */
     .screen.lobby { gap: 10px; }
-    /* 로비 제목은 좌상단 (2026-12-07 사용자) */
-    .screen.lobby .logo.small { position: absolute; top: 12px; left: 16px; margin: 0; }
+    /* 로고 그림: 타이틀 화면은 크게, 로비는 좌상단 작게 (2026-12-07 사용자) */
+    .logo-img-wrap { margin: 0; line-height: 0; }
+    .logo-img { display: block; height: auto; }
+    .logo-img.big { width: min(560px, 70vw); filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
+    .lobby-logo { position: absolute; top: 10px; left: 14px; }
+    .lobby-logo .logo-img { width: 190px; filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4)); }
     .btn.char { width: 96px; box-sizing: border-box; }
     .btn.wide { width: 260px; box-sizing: border-box; padding: 12px 0; }
     .btn.black { background: #111216; color: #fff; border: 1px solid #3a3f55; }
@@ -111,7 +115,9 @@
     /* 폰 가로처럼 낮은 화면: 로비가 한 화면에 들어오게 촘촘히 */
     @media (max-height: 520px) {
       .screen.lobby { gap: 6px; }
-      .screen.lobby .logo.small { font-size: 24px; top: 8px; left: 12px; }
+      .lobby-logo { top: 6px; left: 10px; }
+      .lobby-logo .logo-img { width: 150px; }
+      .logo-img.big { width: min(460px, 60vw); }
       .screen.lobby .card { padding: 6px 22px; }
       .screen.lobby .card-label { font-size: 12px; }
       .screen.lobby .card-value { font-size: 22px; margin: 2px 0; }
@@ -151,7 +157,7 @@
     .row { display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 15px; }
     .row input[type=range] { flex: 1; }
   </style>
-  <script type="module" crossorigin src="./assets/index-Cf3GtGVw.js"></script>
+  <script type="module" crossorigin src="./assets/index-CXzq_HdV.js"></script>
 </head>
 <body>
   <div id="game-root"></div>
