@@ -1,0 +1,10 @@
+{
+  "name": "Flying Cat",
+  "short_name": "Flying Cat",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e"
+}
