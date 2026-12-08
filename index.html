@@ -83,8 +83,8 @@
     .screen.lobby > * { transition: opacity 0.55s ease; }
     .screen.lobby.intro > *:not(.lobby-logo) { opacity: 0; pointer-events: none; }
     .screen.lobby.intro .lobby-logo { z-index: 3; }
-    /* 가로 화면: 왼쪽 캣타워 꼭대기와 겹치지 않게 시작하기·튜토리얼을 살짝 오른쪽으로 */
-    @media (orientation: landscape) { .screen.lobby > .btn.wide { margin-left: 8vw; } }
+    /* 시작하기·튜토리얼은 정가운데 (2026-12-08 사용자: "살짝 오른쪽으로 밀려 있는 느낌, 중간 정렬 제대로") —
+       예전 가로 화면 오른쪽 밀기(margin-left 8vw) 삭제. 캣타워는 화면 왼쪽 끝이라 겹치지 않음 */
     .btn.char { width: 96px; box-sizing: border-box; }
     .btn.wide { width: 260px; box-sizing: border-box; padding: 12px 0; }
     .btn.black { background: #111216; color: #fff; border: 1px solid #3a3f55; }
@@ -523,7 +523,7 @@
       animation: bootspin 0.9s linear infinite; }
     @keyframes bootspin { to { transform: rotate(360deg); } }
   </style>
-  <script type="module" crossorigin src="./assets/index-CtGdM_gz.js"></script>
+  <script type="module" crossorigin src="./assets/index-CHOiNM-q.js"></script>
 </head>
 <body>
   <div id="boot" aria-hidden="true"><img src="icons/icon-192.png" alt="" /><i></i></div>
