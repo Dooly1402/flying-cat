@@ -20,6 +20,12 @@
     #game-root { position: relative; display: flex; align-items: center; justify-content: center; height: 100%; }
     canvas { display: block; touch-action: none; }
     .ui-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    /* 가로 화면: 글자·버튼 영역을 게임 배경(16:9 캔버스) 크기에 맞춰 가운데에 (양옆 빈 띠에 로고·버튼이 걸치지 않게).
+       세로 화면은 캔버스가 가운데 좁은 띠라 화면 전체를 그대로 씀 */
+    @media (orientation: landscape) {
+      .ui-layer { inset: auto; left: calc(50% - var(--gw, 100%) / 2); top: calc(50% - var(--gh, 100%) / 2);
+        width: var(--gw, 100%); height: var(--gh, 100%); overflow: hidden; }
+    }
     .screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
       justify-content: center; gap: 16px; background: rgba(22, 24, 44, 0.92); pointer-events: auto; }
     .screen.transparent { background: transparent; pointer-events: none; }
@@ -48,9 +54,14 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     .modal-backdrop { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
       background: rgba(0, 0, 0, 0.5); pointer-events: auto; }
-    .countdown { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      pointer-events: none; color: #ffd36f; font-size: 110px; font-weight: 800;
-      text-shadow: 0 4px 18px rgba(0,0,0,0.6); }
+    /* 카운트다운 "2 → 1 → 시작!" 그림: 튀어나오며 나타남(살짝 돌며 통통) → 커지며 흐려져 사라짐 */
+    .countdown { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 4; }
+    .countdown img.cd { position: absolute; height: 36%; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+      animation: cdin 0.45s cubic-bezier(.2, 1.6, .4, 1) both; }
+    .countdown img.cd.go { height: auto; width: min(58%, 560px); max-height: 32%; object-fit: contain; }
+    .countdown img.cd.out { animation: cdout 0.35s ease-in forwards; }
+    @keyframes cdin { 0% { transform: scale(0.2) rotate(-14deg); opacity: 0; } 55% { opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+    @keyframes cdout { from { transform: scale(1); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
     .chars { display: flex; gap: 10px; }
     .btn.char { background: #3a3f55; padding: 8px 0; font-size: 16px; display: flex;
       flex-direction: column; align-items: center; gap: 2px; }
@@ -479,6 +490,17 @@
       .confirm-box .result-btns { gap: 16px; }
       .confirm-box .btn.pill { min-width: 120px; font-size: 21px; }
     }
+    /* 화면 전환 덮개 (2026-12-08 사용자): 가운데서 퍼지는 남색 원 + 금색 발바닥, 다시 줄어들며 열림 (UiScreens.transition) */
+    .wipe { position: absolute; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, #2e3172 0%, #1b1c48 60%, #121331 100%); clip-path: circle(0% at 50% 50%); }
+    .wipe.on { display: flex; pointer-events: auto; }
+    .wipe.cover { animation: wipein 0.32s cubic-bezier(.5, 0, .75, .4) forwards; }
+    .wipe.reveal { animation: wipeout 0.34s cubic-bezier(.25, .6, .5, 1) forwards; }
+    @keyframes wipein { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+    @keyframes wipeout { from { clip-path: circle(75% at 50% 50%); } to { clip-path: circle(0% at 50% 50%); } }
+    .wipe-paw { width: 64px; height: 64px; color: #ffd36f; filter: drop-shadow(0 0 10px rgba(255, 205, 100, 0.8)); }
+    .wipe.cover .wipe-paw { animation: pawpop 0.42s cubic-bezier(.2, 1.6, .4, 1) both 0.12s; }
+    @keyframes pawpop { from { transform: scale(0) rotate(-20deg); } to { transform: scale(1) rotate(0deg); } }
     /* 설정: 언어 드롭다운 (2026-12-08 사용자) */
     .lang-select { flex: 0 0 auto; min-width: 150px; padding: 6px 30px 6px 12px; font-size: 15px; font-weight: 700; color: #fff7e0;
       border-radius: 999px; border: 2px solid #e9c46a; background: linear-gradient(180deg, #3b3e8c, #23245c); cursor: pointer;
@@ -501,7 +523,7 @@
       animation: bootspin 0.9s linear infinite; }
     @keyframes bootspin { to { transform: rotate(360deg); } }
   </style>
-  <script type="module" crossorigin src="./assets/index-acX9GdUF.js"></script>
+  <script type="module" crossorigin src="./assets/index-CtGdM_gz.js"></script>
 </head>
 <body>
   <div id="boot" aria-hidden="true"><img src="icons/icon-192.png" alt="" /><i></i></div>
