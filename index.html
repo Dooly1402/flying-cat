@@ -27,11 +27,26 @@
       animation: bootspin 0.9s linear infinite; }
     @keyframes bootspin { to { transform: rotate(360deg); } }
   </style>
-  <script type="module" crossorigin src="./assets/index-Ck7yvzXg.js"></script>
+  <script type="module" crossorigin src="./assets/index-Db4dv0G_.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Bml4-WC9.css">
 </head>
 <body>
   <div id="boot" aria-hidden="true"><img src="icons/icon-192.png" alt="" /><i></i></div>
+  <script>
+    // 시작 화면에 갇힘 방지 (2026-12-09 사용자: "이번 배포 이후 아예 열리질 않는다"). 기기에 남은 예전 첫 화면이
+    // 이미 지워진 코드 파일을 찾으면 코드가 아예 안 돌아 이 덮개에 갇힌다(자동 업데이트도 그 코드 안에 있음).
+    // 5초가 지나도 코드가 시작하지 않았으면(사용자: "시작 후 5초가 지나도 안 뜨면") 주소에 새 번호를 붙여 한 번만 새로 불러온다(새 번호 = 저장된 화면을 쓰지 않음)
+    setTimeout(function () {
+      if (window.__fcStarted) return;
+      try {
+        if (sessionStorage.getItem('fcBootRetry')) return;
+        sessionStorage.setItem('fcBootRetry', '1');
+      } catch (e) {}
+      var u = new URL(location.href);
+      u.searchParams.set('v', String(Date.now()));
+      location.replace(u.toString());
+    }, 5000);
+  </script>
   <div id="game-root"></div>
 </body>
 </html>
